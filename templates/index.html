@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<title>Email Spam Detector</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="overlay">
+
+<div class="container">
+
+<h1>📬 Email Spam Detector</h1>
+<p>Paste an email message to check whether it is spam or safe.</p>
+
+<form action="/predict" method="post">
+
+<textarea name="message" placeholder="Enter or paste email message here..."></textarea>
+
+<button type="submit">Check Email</button>
+
+</form>
+
+{% if prediction %}
+<h2 class="result">{{ prediction }}</h2>
+{% endif %}
+
+</div>
+
+</div>
+
+</body>
+
+</html>
